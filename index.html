@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MusicXML Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.9.2/build/opensheetmusicdisplay.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Local Score Tool</p>
+      <h1>Score Viewer</h1>
+      <p class="subtitle">Drop a MusicXML (.musicxml/.xml) or Humdrum kern (.krn/.kern) file to render notation instantly in your browser.</p>
+    </header>
+
+    <section class="panel controls" aria-label="Viewer controls">
+      <label class="file-picker" for="fileInput">Choose score file</label>
+      <input id="fileInput" type="file" accept=".musicxml,.xml,.krn,.kern,application/xml,text/xml,text/plain" />
+
+      <div class="zoom-group">
+        <label for="zoomSlider">Zoom</label>
+        <input id="zoomSlider" type="range" min="40" max="200" step="5" value="100" />
+        <output id="zoomValue" for="zoomSlider">100%</output>
+      </div>
+
+      <button id="fitButton" type="button">Fit to Width</button>
+      <button id="resetButton" type="button">Reset Zoom</button>
+      <button id="convertButton" type="button" disabled>Convert to KERN</button>
+    </section>
+
+    <section id="dropZone" class="panel drop-zone" aria-label="Drop zone">
+      <p>Drop score file here</p>
+      <small>or use the file picker above</small>
+      <p id="status" class="status" role="status" aria-live="polite">Waiting for file...</p>
+    </section>
+
+    <section class="panel score-wrap" aria-label="Score output">
+      <div id="score" class="score" tabindex="0"></div>
+    </section>
+  </main>
+</body>
+</html>
